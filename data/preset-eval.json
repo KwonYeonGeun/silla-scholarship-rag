@@ -1,0 +1,26 @@
+{
+  "collectedOn": "2026-12-14",
+  "method": "단일 질문 Top-1 적중 + 복합 질문 팩싯 커버리지 + Top-K 근거 다양성(고유 문서 수·문맥 길이).",
+  "gpt": {
+    "label": "GPT 예제/관례 (Top-K 4)",
+    "topK": 4,
+    "singleTop1": 0.875,
+    "singleTop1Count": "7/8",
+    "multiFacetCoverage": 0.6666666666666666,
+    "multiFullRate": 0.25,
+    "multiFullCount": "1/4",
+    "avgUniqueDocs": 3.5,
+    "avgContextChars": 1168
+  },
+  "silla": {
+    "label": "신라대 맞춤 (Top-K 6)",
+    "topK": 6,
+    "singleTop1": 0.875,
+    "singleTop1Count": "7/8",
+    "multiFacetCoverage": 0.6666666666666666,
+    "multiFullRate": 0.25,
+    "multiFullCount": "1/4",
+    "avgUniqueDocs": 5.166666666666667,
+    "avgContextChars": 1929
+  }
+}
