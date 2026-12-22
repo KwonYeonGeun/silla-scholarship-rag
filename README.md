@@ -69,7 +69,7 @@ npm install
 
 ### 2. (선택) 1단계 Offline Indexing 다시 실행하기
 
-저장소에는 이미 최신 신라대학교 장학공지가 색인된 `data/vector-store.json`이 포함되어 있습니다. 번들 코퍼스는 `data/silla-decade.jsonl`이며, 파일이 없으면 `data/silla-decade.part1.jsonl`과 `data/silla-decade.part2.jsonl`을 이어 읽습니다. 최신 공지로 다시 색인하려면 아래 명령을 실행하세요.
+저장소에는 이미 최신 신라대학교 장학공지가 색인된 `data/vector-store.json`이 포함되어 있습니다. 번들 코퍼스는 `data/silla-decade.jsonl`이며, 파일이 없으면 `data/silla-decade.jsonl.gz`를 풀어 읽습니다. 최신 공지로 다시 색인하려면 아래 명령을 실행하세요.
 
 ```bash
 npm run index

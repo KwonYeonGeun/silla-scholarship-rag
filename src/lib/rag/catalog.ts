@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import profileDocs from "../../../data/silla-profile.json";
 import rawNotices from "../../../data/raw-notices.json";
 import { sql } from "../db";
@@ -214,11 +215,9 @@ function corpusReadyPath(): string {
 function readDecadeCorpusText(): string | null {
   const plain = path.join(process.cwd(), "data/silla-decade.jsonl");
   if (existsSync(plain)) return readFileSync(plain, "utf8");
-  const parts = ["data/silla-decade.part1.jsonl", "data/silla-decade.part2.jsonl"].map((rel) =>
-    path.join(process.cwd(), rel),
-  );
-  if (!parts.every((file) => existsSync(file))) return null;
-  return parts.map((file) => readFileSync(file, "utf8")).join("");
+  const compressed = path.join(process.cwd(), "data/silla-decade.jsonl.gz");
+  if (!existsSync(compressed)) return null;
+  return gunzipSync(readFileSync(compressed)).toString("utf8");
 }
 
 export function readCorpusReady(): CorpusReady | null {
