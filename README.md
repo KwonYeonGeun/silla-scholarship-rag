@@ -2,7 +2,24 @@
 
 신라대학교 장학공지와 학교 안내를 색인하고, **2단계 RAG (Indexing → Retrieval & Generation)** 로 신라대 질문에 답하는 ChatGPT 스타일 웹 앱입니다. 장학 공지는 `https://www.silla.ac.kr/ko/index.php?pCode=scnotice` 에서 수집한 실제 게시물이고, 주소·이념·단과대학·찾아오는 길·생활관은 학교 홈페이지에서 확인한 안내입니다. 관리자 페이지에서 문서를 더 넣을 수 있습니다.
 
-기말 보고서는 `docs/final-report.md` 이며, 한글 파일은 `python3 scripts/build-report-hangul.py` 로 `.hwpx`(한글) / `.docx` 를 생성합니다. 발표 시나리오는 `docs/presentation-scenario.md`, 슬라이드는 `python3 scripts/build-presentation.py` 입니다(바이너리는 저장소에 커밋하지 않음).
+기말 보고서는 `docs/final-report.md` 이며, 한글 파일은 `python3 scripts/build-report-hangul.py` 로 `.hwpx`(한글) / `.docx` 를 생성합니다. 발표 시나리오는 `docs/presentation-scenario.md`, 슬라이드는 `python3 scripts/build-presentation.py` 입니다(바이너리는 저장소에 커밋하지 않음). 실제 실행 화면은 보고서 2.4절과 `docs/screens/`에 있습니다.
+
+
+## 실제 실행 화면
+
+현재 앱을 실행해 캡처한 화면입니다.
+
+![홈 화면](docs/screens/01-home.png)
+
+![주소·전화 답변](docs/screens/02-chat-answer.png)
+
+![다음 질문과 검색 근거](docs/screens/03-followups.png)
+
+![관리자 검색 설정](docs/screens/04-admin-presets.png)
+
+![RAG 학습실 검색](docs/screens/05-lab.png)
+
+![관리자 문서 목록](docs/screens/06-admin-docs.png)
 
 ## 관리자 페이지
 
