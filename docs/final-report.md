@@ -207,7 +207,7 @@
 | --- | --- |
 | `/` | 채팅 · 학습실 |
 | `/admin` | 설정 · 문서 · 증분 수집 |
-| `data/silla-decade.jsonl` | 번들 코퍼스 |
+| `data/silla-decade.jsonl` | 번들 코퍼스. 저장소 용량 제한 때문에 같은 내용을 `part1`·`part2`로 나눈 파일도 읽는다 |
 | `scripts/crawl-decade.ts` | 게시판 수집 |
 | `scripts/crawl-departments.ts` | 학과 홈 수집 |
 | `scripts/build-presentation.py` | PPT 생성 |

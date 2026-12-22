@@ -211,6 +211,16 @@ function corpusReadyPath(): string {
   return path.join(process.cwd(), "data/silla-decade.ready.json");
 }
 
+function readDecadeCorpusText(): string | null {
+  const plain = path.join(process.cwd(), "data/silla-decade.jsonl");
+  if (existsSync(plain)) return readFileSync(plain, "utf8");
+  const parts = ["data/silla-decade.part1.jsonl", "data/silla-decade.part2.jsonl"].map((rel) =>
+    path.join(process.cwd(), rel),
+  );
+  if (!parts.every((file) => existsSync(file))) return null;
+  return parts.map((file) => readFileSync(file, "utf8")).join("");
+}
+
 export function readCorpusReady(): CorpusReady | null {
   const file = corpusReadyPath();
   if (!existsSync(file)) return null;
@@ -292,9 +302,9 @@ function loadBundledDocs(): StoredDoc[] {
     });
     if (normalized) docs.push(normalized);
   }
-  const decadePath = path.join(process.cwd(), "data/silla-decade.jsonl");
-  if (!existsSync(decadePath)) return docs;
-  for (const line of readFileSync(decadePath, "utf8").split("\n")) {
+  const decadeText = readDecadeCorpusText();
+  if (!decadeText) return docs;
+  for (const line of decadeText.split("\n")) {
     if (!line.trim()) continue;
     const parsed = JSON.parse(line) as StoredDoc;
     const normalized = normalizeStored(parsed);

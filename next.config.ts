@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       "./data/raw-notices.json",
       "./data/silla-profile.json",
       "./data/silla-decade.jsonl",
+      "./data/silla-decade.part1.jsonl",
+      "./data/silla-decade.part2.jsonl",
       "./data/silla-decade.ready.json",
     ],
   },
